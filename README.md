@@ -5,6 +5,16 @@
 
 A Linux application which will output your CPU and GPU temperature onto the [Antec Flux Pro](https://www.antec.com/product/case/flux-pro) case display.
 
+This repository is a fork of [Reikooters/antec-flux-pro-display](https://github.com/Reikooters/antec-flux-pro-display).
+At `3dce4ae` (2025-12-30), the default branch `master` contains upstream's code unchanged, with 15 commits by Reikooters, LostSyndicate and Shane.
+broken-branch's changes are on [`robustness`](https://github.com/broken-branch/antec-flux-pro-display/tree/robustness), in three commits dated 2026-09-16:
+
+- `bdc8e3d`: USB errors, retained endpoint, rounded and clamped digits.
+- `d007e58`: Config, command line and sensor matching.
+- `a096642`: Sensor rescanning, display reconnection and logging state changes once.
+
+The [Arch packaging repository](https://github.com/broken-branch/aur-antec-flux-pro-display#engineering-notes) carries these fixes as three patches applied to upstream v1.2; they are separate from the code on `master` here.
+
 It uses the `sensors` rust crate, which uses `libsensors`, so works with any CPU or GPU, but you will need to do some manual installation steps described below.
 
 This project builds upon [nishtahir/antec-flux-pro-display](https://github.com/nishtahir/antec-flux-pro-display) and [AKoskovich/antec_flux_pro_display_service](https://github.com/AKoskovich/antec_flux_pro_display_service). While maintaining the performance benefits of Rust from the first project, it improves temperature monitoring by allowing custom configuration of device and sensor names, rather than assuming fixed hardware monitor assignments. This ensures accurate temperature readings across different system configurations.
